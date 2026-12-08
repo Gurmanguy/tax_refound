@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>הזמנת מארז פילטר — ליבי במזרח</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  .order-wrap { max-width: 640px; margin: 0 auto; padding-block: clamp(40px, 8vw, 72px); }
+  .back-link { display: inline-block; margin-bottom: 24px; font-size: 14px; color: var(--fg-muted); text-decoration: none; }
+  .back-link:hover { color: var(--accent); }
+  h1 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 24px; }
+  .intro p { font-size: 15.5px; color: var(--fg-muted); font-weight: 300; line-height: 1.75; margin-bottom: 16px; }
+  .info-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 22px 24px; margin: 28px 0 36px; font-size: 14.5px; line-height: 1.9;
+  }
+  .info-card p { margin-bottom: 4px; }
+  .info-card .fine-print { font-size: 12.5px; color: var(--fg-faint); margin-top: 14px; }
+  form { margin-top: 12px; }
+  .total-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 16px 2px; margin: 24px 0 28px; font-size: 16px;
+  }
+  .total-row strong { font-family: "Frank Ruhl Libre", serif; font-size: 24px; }
+  .submit-row { text-align: center; margin-top: 8px; }
+  .confirm-panel { display: none; text-align: center; }
+  .confirm-panel.is-visible { display: block; }
+  .confirm-panel .order-code {
+    font-family: "Frank Ruhl Libre", serif; font-size: 28px; color: var(--accent);
+    margin: 18px 0; letter-spacing: 0.04em;
+  }
+  .confirm-panel .amount { font-size: 22px; margin-bottom: 18px; }
+  .confirm-panel .bit-instructions {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 24px; text-align: right; margin: 24px 0; font-size: 15px; line-height: 1.9;
+  }
+  .confirm-panel .bit-instructions ol { padding-inline-start: 20px; margin: 10px 0 0; }
+  .confirm-panel .bit-instructions li { margin-bottom: 8px; }
+  #order-form.is-hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="order-wrap">
+  <a class="back-link" href="../">&larr; חזרה לעמוד הבית</a>
+
+  <div id="form-section">
+    <h1>ליבי במזרח | הזמנת מארז פילטר</h1>
+
+    <div class="intro">
+      <p>כיף שלקחתם חלק בחוויה הזו, שנולדה מתוך המסע הבלתי נגמר שלי אחר המזרח, הקפה, גידולו ואנשיו. הפרויקט הזה, שמתמקד בתאילנד, בא להנגיש קפה ייחודי ולחבר בין עולמות — בין החקלאים לבין צורכי הקפה, בין הטבע לבית, בין געגוע לאיזו ארץ רחוקה לחיי היום־יום. החיבור הזה בא לידי ביטוי דרך שקיות הפילטר, שיטת חליטה נגישה שמזוהה כל כך עם בתי הקלייה של דרום־מזרח אסיה.</p>
+      <p>נקודות לאור על הפרויקט: הכל נקלה, נטחן ונארז באופן ידני. ההתקשרות עם החקלאים נעשית באופן ישיר וללא ידיים נוספות בדרך. הפילטרים עשויים מחומרים מתכלים וכך גם שקיות המשלוח. הלוגו עוצב בשיתוף פעולה עם מאיירת ישראלית. כל הדפוס נעשה בישראל.</p>
+    </div>
+
+    <div class="info-card">
+      <p>כאן ניתן להזמין את מארז הפילטרים — שישה פילטרים בחבילה, וסמפל מתנה (18 גרם).</p>
+      <p>מחיר מארז: 78 ₪.</p>
+      <p>אפשר לבחור בין איסוף עצמי בתיאום מראש, לבין משלוח לנקודת מסירה קרובה בעלות 27 ₪.</p>
+      <p>לאחר שליחת ההזמנה יוצגו לכם מיד פרטי התשלום בביט. רק לאחר אישור התשלום תעודכנו לגבי פרטי המסירה.</p>
+      <p>תודה לכם, יהיה לכם טעים.</p>
+      <p class="fine-print">* חשוב לציין שמדובר במהדורה מוגבלת (פופ-אפ) — המלאי מוגבל.</p>
+    </div>
+
+    <form id="order-form">
+      <div class="field">
+        <label for="full_name">שם מלא *</label>
+        <input type="text" id="full_name" name="full_name" required autocomplete="name">
+      </div>
+
+      <div class="field">
+        <label for="phone">מספר טלפון *</label>
+        <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="05XXXXXXXX">
+        <p class="field-hint">נא לוודא שזהו מספר הטלפון המקושר לחשבון הביט שלכם, ושתשלמו מאותו מספר — כך נוכל לשייך את התשלום להזמנה שלכם.</p>
+      </div>
+
+      <div class="field">
+        <label for="email">כתובת מייל *</label>
+        <input type="email" id="email" name="email" required autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label>כיצד תרצו לקבל את המארז? *</label>
+        <div class="radio-group" role="radiogroup">
+          <label class="radio-option">
+            <input type="radio" name="delivery_method" value="pickup" required>
+            <span>איסוף עצמי — רחובות (בתיאום)</span>
+          </label>
+          <label class="radio-option">
+            <input type="radio" name="delivery_method" value="delivery" required>
+            <span>משלוח לנקודת מסירה קרובה (27 ₪)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>כיצד תרצו את סמפל המתנה? (18 גרם) *</label>
+        <div class="radio-group" role="radiogroup">
+          <label class="radio-option"><input type="radio" name="grind_type" value="beans" required><span>פולים</span></label>
+          <label class="radio-option"><input type="radio" name="grind_type" value="moka" required><span>טחון למקינטה</span></label>
+          <label class="radio-option"><input type="radio" name="grind_type" value="turkish" required><span>טחון לשחור</span></label>
+          <label class="radio-option"><input type="radio" name="grind_type" value="filter" required><span>טחון לפילטר</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="note">משהו נוסף שתרצו שנדע לגבי ההזמנה</label>
+        <textarea id="note" name="note"></textarea>
+      </div>
+
+      <div class="total-row">
+        <span>סה"כ לתשלום</span>
+        <strong id="total-display">78 ₪</strong>
+      </div>
+
+      <p id="form-error" class="error-text" style="display:none;"></p>
+
+      <div class="submit-row">
+        <button type="submit" class="btn-cta btn-cta-lg" id="submit-btn">שליחת הזמנה</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="confirm-panel" id="confirm-panel">
+    <h1>ההזמנה נשלחה!</h1>
+    <p>מספר הזמנה</p>
+    <div class="order-code" id="confirm-code"></div>
+    <div class="amount">לתשלום: <strong id="confirm-amount"></strong></div>
+    <div class="bit-instructions">
+      <p><strong>איך משלימים את התשלום בביט:</strong></p>
+      <ol>
+        <li>פתחו את אפליקציית ביט</li>
+        <li>שלחו <strong id="confirm-amount-2"></strong> למספר <strong id="confirm-bit-phone"></strong></li>
+        <li>חשוב: שלחו מאותו מספר טלפון שהזנתם בהזמנה, כדי שנוכל לשייך את התשלום בוודאות</li>
+      </ol>
+      <p style="margin-top:14px;">ברגע שהתשלום יאושר, ניצור קשר לגבי פרטי המסירה. תודה, ויהיה לכם טעים! ☕</p>
+    </div>
+    <a class="btn-cta" href="../">חזרה לעמוד הבית</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var BOX_PRICE = 78;
+  var DELIVERY_FEE = 27;
+
+  var form = document.getElementById('order-form');
+  var totalDisplay = document.getElementById('total-display');
+  var errorEl = document.getElementById('form-error');
+  var submitBtn = document.getElementById('submit-btn');
+
+  function currentTotal() {
+    var method = form.querySelector('input[name="delivery_method"]:checked');
+    var total = BOX_PRICE + (method && method.value === 'delivery' ? DELIVERY_FEE : 0);
+    return total;
+  }
+
+  function updateTotal() {
+    totalDisplay.textContent = currentTotal() + ' ₪';
+  }
+
+  form.querySelectorAll('input[name="delivery_method"]').forEach(function (el) {
+    el.addEventListener('change', updateTotal);
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    errorEl.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'שולח...';
+
+    var deliveryEl = form.querySelector('input[name="delivery_method"]:checked');
+    var grindEl = form.querySelector('input[name="grind_type"]:checked');
+
+    var payload = {
+      full_name: form.full_name.value.trim(),
+      phone: form.phone.value.trim(),
+      email: form.email.value.trim(),
+      delivery_method: deliveryEl ? deliveryEl.value : '',
+      grind_type: grindEl ? grindEl.value : '',
+      note: form.note.value.trim(),
+    };
+
+    fetch('/api/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    })
+      .then(function (res) {
+        return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+      })
+      .then(function (result) {
+        if (!result.ok) {
+          throw new Error(result.data.error || 'שגיאה בשליחת ההזמנה');
+        }
+        document.getElementById('confirm-code').textContent = result.data.order_code;
+        document.getElementById('confirm-amount').textContent = result.data.amount_total + ' ₪';
+        document.getElementById('confirm-amount-2').textContent = result.data.amount_total + ' ₪';
+        document.getElementById('confirm-bit-phone').textContent = result.data.bit_phone || '(יימסר בנפרד)';
+        document.getElementById('form-section').style.display = 'none';
+        document.getElementById('confirm-panel').classList.add('is-visible');
+        window.scrollTo(0, 0);
+      })
+      .catch(function (err) {
+        errorEl.textContent = err.message;
+        errorEl.style.display = 'block';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'שליחת הזמנה';
+      });
+  });
+
+  updateTotal();
+})();
+</script>
+</body>
+</html>

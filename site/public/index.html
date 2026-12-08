@@ -6,113 +6,8 @@
 <title>ליבי במזרח — פילטר קפה תאילנדי</title>
 <meta name="description" content="ליבי במזרח — מארז פילטר קפה תאילנדי ממהדורה מוגבלת, משלוש חוות בצפון תאילנד.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@300;400;500;600;700&family=Gveret+Levin&family=Playpen+Sans+Hebrew&family=M+PLUS+1p:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/shared.css">
 <style>
-  :root {
-    --bg: #f6f1e7;
-    --bg-alt: #ece2d0;
-    --fg: #45402f;
-    --fg-muted: #6b6152;
-    --fg-faint: #948f77;
-    --accent: #a3695f;
-    --accent-deep: #8a564c;
-    --sage: #7c8371;
-    --sage-soft: #c7cab7;
-    --berry: #9c4a3f;
-    --border: rgba(69,63,48,0.16);
-    --card-bg: #fffdf8;
-    --wash-1: rgba(124,131,113,0.13);
-    --wash-2: rgba(163,105,95,0.10);
-    --wash-3: rgba(199,202,183,0.22);
-    --bg-tint: rgba(246,241,231,0.90);
-    --bg-alt-tint: rgba(236,226,208,0.88);
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #211d17;
-      --bg-alt: #2b2519;
-      --fg: #ece4d4;
-      --fg-muted: #bdb29c;
-      --fg-faint: #8f8574;
-      --accent: #cf9484;
-      --accent-deep: #d9a897;
-      --sage: #a3ab8f;
-      --sage-soft: #3f4535;
-      --berry: #c97d70;
-      --border: rgba(236,228,212,0.16);
-      --card-bg: #2b2519;
-      --wash-1: rgba(163,171,143,0.10);
-      --wash-2: rgba(207,148,132,0.08);
-      --wash-3: rgba(63,69,53,0.35);
-      --bg-tint: rgba(33,29,23,0.90);
-      --bg-alt-tint: rgba(43,37,25,0.88);
-      color-scheme: dark;
-    }
-  }
-  :root[data-theme="dark"] {
-    --bg: #211d17;
-    --bg-alt: #2b2519;
-    --fg: #ece4d4;
-    --fg-muted: #bdb29c;
-    --fg-faint: #8f8574;
-    --accent: #cf9484;
-    --accent-deep: #d9a897;
-    --sage: #a3ab8f;
-    --sage-soft: #3f4535;
-    --berry: #c97d70;
-    --border: rgba(236,228,212,0.16);
-    --card-bg: #2b2519;
-    --wash-1: rgba(163,171,143,0.10);
-    --wash-2: rgba(207,148,132,0.08);
-    --wash-3: rgba(63,69,53,0.35);
-    --bg-tint: rgba(33,29,23,0.90);
-    --bg-alt-tint: rgba(43,37,25,0.88);
-    color-scheme: dark;
-  }
-
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background:
-      radial-gradient(ellipse 620px 420px at 8% -5%, var(--wash-1), transparent 60%),
-      radial-gradient(ellipse 520px 380px at 96% 10%, var(--wash-2), transparent 60%),
-      radial-gradient(ellipse 700px 520px at 50% 45%, var(--wash-3), transparent 65%),
-      radial-gradient(ellipse 560px 400px at 10% 95%, var(--wash-1), transparent 60%),
-      radial-gradient(ellipse 600px 420px at 100% 100%, var(--wash-2), transparent 60%),
-      var(--bg-tint);
-    color: var(--fg);
-    font-family: "Assistant", "Arial Hebrew", Arial, sans-serif;
-    line-height: 1.65;
-    text-wrap: pretty;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  h1, h2, h3 { font-family: "Frank Ruhl Libre", "David Libre", Georgia, serif; font-weight: 500; text-wrap: balance; margin: 0; }
-  p { margin: 0; }
-  a { color: inherit; }
-  img { max-width: 100%; display: block; }
-  .container { max-width: 980px; margin: 0 auto; }
-  section, header { padding-block: clamp(56px, 9vw, 96px); position: relative; }
-  footer { position: relative; }
-  .eyebrow { font-size: 13px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
-  .btn-cta {
-    display: inline-block; padding: 15px 44px; border-radius: 999px;
-    background: var(--accent); color: var(--bg); font-size: 16px; font-weight: 600;
-    text-decoration: none;
-  }
-  .btn-cta:hover { filter: brightness(1.08); }
-  .btn-cta-lg {
-    padding: 20px 64px; font-size: 19px; box-shadow: 0 10px 28px rgba(0,0,0,0.16);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-  }
-  .btn-cta-lg:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,0.2); }
-  .badge {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px;
-    border: 1px solid var(--border); border-radius: 999px; font-size: 13px;
-    letter-spacing: 0.05em; color: var(--fg-muted);
-  }
-
   /* HERO */
   .page-bg {
     position: fixed; inset: 0; z-index: 0; pointer-events: none;
@@ -448,7 +343,7 @@
       <div class="product-info">
         <span class="badge">מהדורה מוגבלת</span>
         <h2>ליבי במזרח — מארז פילטר קפה תאילנדי</h2>
-        <a href="https://tally.so/r/Ge9B6O" class="btn-cta btn-cta-lg" target="_blank" rel="noopener">להזמנה</a>
+        <a href="order/" class="btn-cta btn-cta-lg">להזמנה</a>
       </div>
     </div>
   </section>

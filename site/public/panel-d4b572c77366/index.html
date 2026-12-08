@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול הזמנות — ליבי במזרח</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/shared.css">
+<style>
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 24px; margin-bottom: 24px; }
+  #login-section { max-width: 360px; margin: 80px auto; text-align: center; }
+  #login-section .field { text-align: right; }
+  .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+  .btn-secondary {
+    display: inline-block; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--border);
+    background: transparent; color: var(--fg-muted); font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+  .summary { display: flex; gap: 14px; margin-bottom: 20px; flex-wrap: wrap; }
+  .summary .pill { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 16px; font-size: 13px; }
+  .summary .pill strong { font-size: 18px; display: block; font-family: "Frank Ruhl Libre", serif; }
+  table { width: 100%; border-collapse: collapse; background: var(--card-bg); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+  th, td { padding: 12px 10px; text-align: right; font-size: 13.5px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--bg-alt); font-size: 12px; color: var(--fg-muted); }
+  tr:last-child td { border-bottom: none; }
+  .status-tag { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .status-pending { background: #f0e4c8; color: #7a5a1e; }
+  .status-paid { background: #d9e6cf; color: #3d5c2a; }
+  .status-cancelled { background: #ecd4d0; color: #8a3a2f; }
+  .status-not_shipped { background: #e7e2d6; color: #6b6152; }
+  .status-shipped { background: #d6e3ec; color: #2a4c5c; }
+  .status-delivered { background: #d9e6cf; color: #3d5c2a; }
+  .row-actions { display: flex; flex-direction: column; gap: 6px; }
+  .row-actions button { font-size: 12px; padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); cursor: pointer; font-family: inherit; }
+  .row-actions button:hover { border-color: var(--accent); }
+  .note-cell { max-width: 160px; white-space: pre-wrap; word-break: break-word; }
+  #orders-section { display: none; }
+  #orders-section.is-visible { display: block; }
+  .empty-state { text-align: center; color: var(--fg-faint); padding: 40px 0; }
+  @media (max-width: 760px) {
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    tr { margin-bottom: 14px; border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
+    td { border: none; padding: 6px 4px; }
+    td::before { content: attr(data-label); display: block; font-size: 11px; color: var(--fg-faint); margin-bottom: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="login-section">
+    <h1>כניסת ניהול</h1>
+    <div class="field">
+      <label for="password">סיסמה</label>
+      <input type="password" id="password" autocomplete="current-password">
+    </div>
+    <p id="login-error" class="error-text" style="display:none;"></p>
+    <button class="btn-cta" id="login-btn" style="width:100%;">כניסה</button>
+  </section>
+
+  <section id="orders-section">
+    <div class="topbar">
+      <h1>הזמנות</h1>
+      <div style="display:flex; gap:10px;">
+        <button class="btn-secondary" id="refresh-btn">רענון</button>
+        <button class="btn-secondary" id="logout-btn">יציאה</button>
+      </div>
+    </div>
+
+    <div class="summary" id="summary"></div>
+
+    <div id="table-container"></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  var deliveryLabels = { pickup: 'איסוף עצמי', delivery: 'משלוח (27 ₪)' };
+  var grindLabels = { beans: 'פולים', moka: 'מקינטה', turkish: 'טורקי', filter: 'פילטר' };
+  var paymentLabels = { pending: 'ממתין לתשלום', paid: 'שולם', cancelled: 'בוטל' };
+  var fulfillmentLabels = { not_shipped: 'טרם נשלח', shipped: 'נשלח', delivered: 'נמסר' };
+
+  var loginSection = document.getElementById('login-section');
+  var ordersSection = document.getElementById('orders-section');
+  var passwordInput = document.getElementById('password');
+  var loginBtn = document.getElementById('login-btn');
+  var loginError = document.getElementById('login-error');
+
+  function showOrders() {
+    loginSection.style.display = 'none';
+    ordersSection.classList.add('is-visible');
+    loadOrders();
+  }
+
+  loginBtn.addEventListener('click', function () {
+    loginError.style.display = 'none';
+    fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: passwordInput.value }),
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('סיסמה שגויה');
+        return res.json();
+      })
+      .then(showOrders)
+      .catch(function (err) {
+        loginError.textContent = err.message;
+        loginError.style.display = 'block';
+      });
+  });
+
+  passwordInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') loginBtn.click();
+  });
+
+  document.getElementById('logout-btn').addEventListener('click', function () {
+    fetch('/api/admin/logout', { method: 'POST' }).then(function () {
+      window.location.reload();
+    });
+  });
+
+  document.getElementById('refresh-btn').addEventListener('click', loadOrders);
+
+  function updateOrder(id, body) {
+    return fetch('/api/admin/orders/' + id, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }).then(function (res) {
+      if (!res.ok) throw new Error('עדכון נכשל');
+      return loadOrders();
+    });
+  }
+
+  function renderSummary(orders) {
+    var pending = orders.filter(function (o) { return o.payment_status === 'pending'; }).length;
+    var paid = orders.filter(function (o) { return o.payment_status === 'paid'; }).length;
+    var el = document.getElementById('summary');
+    el.innerHTML =
+      '<div class="pill"><strong>' + orders.length + '</strong>סה"כ הזמנות</div>' +
+      '<div class="pill"><strong>' + pending + '</strong>ממתינות לתשלום</div>' +
+      '<div class="pill"><strong>' + paid + '</strong>שולמו</div>';
+  }
+
+  function renderTable(orders) {
+    var container = document.getElementById('table-container');
+    if (!orders.length) {
+      container.innerHTML = '<p class="empty-state">אין הזמנות עדיין.</p>';
+      return;
+    }
+
+    var rows = orders.map(function (o) {
+      var paymentActions = '';
+      if (o.payment_status !== 'paid') paymentActions += '<button data-action="paid" data-id="' + o.id + '">סמן כשולם</button>';
+      if (o.payment_status !== 'pending') paymentActions += '<button data-action="pending" data-id="' + o.id + '">החזר לממתין</button>';
+      if (o.payment_status !== 'cancelled') paymentActions += '<button data-action="cancelled" data-id="' + o.id + '">בטל הזמנה</button>';
+
+      var fulfillmentActions = '';
+      if (o.fulfillment_status === 'not_shipped') fulfillmentActions += '<button data-faction="shipped" data-id="' + o.id + '">סמן כנשלח</button>';
+      if (o.fulfillment_status === 'shipped') fulfillmentActions += '<button data-faction="delivered" data-id="' + o.id + '">סמן כנמסר</button>';
+
+      return (
+        '<tr>' +
+        '<td data-label="מס\' הזמנה">' + o.order_code + '</td>' +
+        '<td data-label="שם">' + escapeHtml(o.full_name) + '</td>' +
+        '<td data-label="טלפון">' + escapeHtml(o.phone) + '</td>' +
+        '<td data-label="מייל">' + escapeHtml(o.email) + '</td>' +
+        '<td data-label="קבלה">' + (deliveryLabels[o.delivery_method] || o.delivery_method) + '</td>' +
+        '<td data-label="סמפל">' + (grindLabels[o.grind_type] || o.grind_type) + '</td>' +
+        '<td data-label="סכום">' + o.amount_total + ' ₪</td>' +
+        '<td data-label="תשלום"><span class="status-tag status-' + o.payment_status + '">' + paymentLabels[o.payment_status] + '</span><div class="row-actions">' + paymentActions + '</div></td>' +
+        '<td data-label="משלוח"><span class="status-tag status-' + o.fulfillment_status + '">' + fulfillmentLabels[o.fulfillment_status] + '</span><div class="row-actions">' + fulfillmentActions + '</div></td>' +
+        '<td data-label="הערה" class="note-cell">' + (o.note ? escapeHtml(o.note) : '—') + '</td>' +
+        '<td data-label="נוצר">' + formatDate(o.created_at) + '</td>' +
+        '</tr>'
+      );
+    });
+
+    container.innerHTML =
+      '<table><thead><tr>' +
+      '<th>מס\' הזמנה</th><th>שם</th><th>טלפון</th><th>מייל</th><th>קבלה</th><th>סמפל</th><th>סכום</th><th>תשלום</th><th>משלוח</th><th>הערה</th><th>נוצר</th>' +
+      '</tr></thead><tbody>' + rows.join('') + '</tbody></table>';
+
+    container.querySelectorAll('button[data-action]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        updateOrder(btn.getAttribute('data-id'), { payment_status: btn.getAttribute('data-action') });
+      });
+    });
+    container.querySelectorAll('button[data-faction]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        updateOrder(btn.getAttribute('data-id'), { fulfillment_status: btn.getAttribute('data-faction') });
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    var div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function formatDate(iso) {
+    try {
+      return new Date(iso + 'Z').toLocaleString('he-IL', { dateStyle: 'short', timeStyle: 'short' });
+    } catch (e) {
+      return iso;
+    }
+  }
+
+  function loadOrders() {
+    return fetch('/api/admin/orders')
+      .then(function (res) {
+        if (res.status === 401) {
+          ordersSection.classList.remove('is-visible');
+          loginSection.style.display = 'block';
+          throw new Error('נדרשת התחברות מחדש');
+        }
+        return res.json();
+      })
+      .then(function (data) {
+        renderSummary(data.orders);
+        renderTable(data.orders);
+      })
+      .catch(function (err) {
+        console.error(err);
+      });
+  }
+
+  // If already authenticated (cookie still valid), skip straight to orders.
+  fetch('/api/admin/orders').then(function (res) {
+    if (res.ok) {
+      return res.json().then(function (data) {
+        loginSection.style.display = 'none';
+        ordersSection.classList.add('is-visible');
+        renderSummary(data.orders);
+        renderTable(data.orders);
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>
