@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ליבי במזרח — פילטר קפה תאילנדי</title>
+<meta name="description" content="ליבי במזרח — מארז פילטר קפה תאילנדי ממהדורה מוגבלת, משלוש חוות בצפון תאילנד.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=Assistant:wght@300;400;500;600;700&family=Gveret+Levin&family=Playpen+Sans+Hebrew&family=M+PLUS+1p:wght@400;500&display=swap">
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --bg-alt: #ece2d0;
+    --fg: #45402f;
+    --fg-muted: #6b6152;
+    --fg-faint: #948f77;
+    --accent: #a3695f;
+    --accent-deep: #8a564c;
+    --sage: #7c8371;
+    --sage-soft: #c7cab7;
+    --berry: #9c4a3f;
+    --border: rgba(69,63,48,0.16);
+    --card-bg: #fffdf8;
+    --wash-1: rgba(124,131,113,0.13);
+    --wash-2: rgba(163,105,95,0.10);
+    --wash-3: rgba(199,202,183,0.22);
+    --bg-tint: rgba(246,241,231,0.90);
+    --bg-alt-tint: rgba(236,226,208,0.88);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #211d17;
+      --bg-alt: #2b2519;
+      --fg: #ece4d4;
+      --fg-muted: #bdb29c;
+      --fg-faint: #8f8574;
+      --accent: #cf9484;
+      --accent-deep: #d9a897;
+      --sage: #a3ab8f;
+      --sage-soft: #3f4535;
+      --berry: #c97d70;
+      --border: rgba(236,228,212,0.16);
+      --card-bg: #2b2519;
+      --wash-1: rgba(163,171,143,0.10);
+      --wash-2: rgba(207,148,132,0.08);
+      --wash-3: rgba(63,69,53,0.35);
+      --bg-tint: rgba(33,29,23,0.90);
+      --bg-alt-tint: rgba(43,37,25,0.88);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #211d17;
+    --bg-alt: #2b2519;
+    --fg: #ece4d4;
+    --fg-muted: #bdb29c;
+    --fg-faint: #8f8574;
+    --accent: #cf9484;
+    --accent-deep: #d9a897;
+    --sage: #a3ab8f;
+    --sage-soft: #3f4535;
+    --berry: #c97d70;
+    --border: rgba(236,228,212,0.16);
+    --card-bg: #2b2519;
+    --wash-1: rgba(163,171,143,0.10);
+    --wash-2: rgba(207,148,132,0.08);
+    --wash-3: rgba(63,69,53,0.35);
+    --bg-tint: rgba(33,29,23,0.90);
+    --bg-alt-tint: rgba(43,37,25,0.88);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 620px 420px at 8% -5%, var(--wash-1), transparent 60%),
+      radial-gradient(ellipse 520px 380px at 96% 10%, var(--wash-2), transparent 60%),
+      radial-gradient(ellipse 700px 520px at 50% 45%, var(--wash-3), transparent 65%),
+      radial-gradient(ellipse 560px 400px at 10% 95%, var(--wash-1), transparent 60%),
+      radial-gradient(ellipse 600px 420px at 100% 100%, var(--wash-2), transparent 60%),
+      var(--bg-tint);
+    color: var(--fg);
+    font-family: "Assistant", "Arial Hebrew", Arial, sans-serif;
+    line-height: 1.65;
+    text-wrap: pretty;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: "Frank Ruhl Libre", "David Libre", Georgia, serif; font-weight: 500; text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .container { max-width: 980px; margin: 0 auto; }
+  section, header { padding-block: clamp(56px, 9vw, 96px); position: relative; }
+  footer { position: relative; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+  .btn-cta {
+    display: inline-block; padding: 15px 44px; border-radius: 999px;
+    background: var(--accent); color: var(--bg); font-size: 16px; font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-cta:hover { filter: brightness(1.08); }
+  .btn-cta-lg {
+    padding: 20px 64px; font-size: 19px; box-shadow: 0 10px 28px rgba(0,0,0,0.16);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .btn-cta-lg:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(0,0,0,0.2); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px;
+    border: 1px solid var(--border); border-radius: 999px; font-size: 13px;
+    letter-spacing: 0.05em; color: var(--fg-muted);
+  }
+
+  /* HERO */
+  .page-bg {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: url('assets/hero-art.png');
+    background-size: cover;
+    background-position: 68% 50%;
+    background-repeat: no-repeat;
+    opacity: 0.24;
+  }
+  .hero {
+    position: relative;
+    text-align: center;
+    padding-top: clamp(56px, 10vw, 88px);
+  }
+  .hero-inner { position: relative; }
+  .hero-logo { max-width: 410px; margin: 30px auto 0; filter: contrast(1.3) saturate(1.15) brightness(0.9); }
+  .hero-tagline { font-family: "M PLUS 1p", "Frank Ruhl Libre", serif; font-size: clamp(19px, 2.6vw, 23px); color: var(--accent-deep); max-width: 500px; margin: 28px auto 32px; font-weight: 400; }
+  .hero-note { font-size: 12px; color: var(--fg-faint); margin-top: 14px; }
+
+  /* ABOUT */
+  .about {
+    position: relative;
+    background:
+      radial-gradient(ellipse 500px 360px at 85% 0%, var(--wash-2), transparent 60%),
+      radial-gradient(ellipse 560px 400px at 5% 100%, var(--wash-1), transparent 60%),
+      var(--bg-alt-tint);
+  }
+  .about .container { max-width: 680px; }
+  .about h2 { margin-bottom: 28px; }
+  .hw-heading { height: clamp(38px, 6vw, 52px); width: auto; display: inline-block; margin-top: 14px; }
+  .about p + p { margin-top: 20px; }
+  .about-body { color: var(--fg-muted); font-size: 17px; font-weight: 300; }
+  .signature { margin-top: 28px; }
+  .hw-sig { height: 52px; width: auto; display: inline-block; }
+
+  /* VALUES */
+  .values { text-align: center; }
+  .values h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 48px; }
+  .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 36px; max-width: 920px; margin: 0 auto; text-align: center; }
+  .value-card { display: flex; flex-direction: column; gap: 14px; align-items: center; min-width: 0; }
+  .value-card h3 { font-size: 19px; }
+  .value-card p { font-size: 15px; color: var(--fg-muted); font-weight: 300; }
+  @media (max-width: 680px) { .values-grid { grid-template-columns: 1fr; } }
+
+  /* ORIGINS (map + farms) */
+  .origins {
+    position: relative;
+    background:
+      radial-gradient(ellipse 540px 380px at 10% 0%, var(--wash-1), transparent 60%),
+      radial-gradient(ellipse 500px 360px at 95% 100%, var(--wash-2), transparent 60%),
+      var(--bg-alt-tint);
+  }
+  .origins h2 { font-size: clamp(26px, 4vw, 34px); }
+  .origins-intro { font-size: 16px; color: var(--fg-muted); font-weight: 300; max-width: 560px; margin-top: 16px; }
+
+  .map-wrap {
+    position: relative; width: 100%; max-width: 440px; aspect-ratio: 380/328;
+    margin: 44px auto 0; background: var(--bg); border-radius: 12px; border: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map-pin {
+    position: absolute; transform: translate(-50%, -50%) scale(0.3); opacity: 0;
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    cursor: pointer;
+    transition: opacity 0.9s ease, transform 1.1s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .map-wrap.is-visible .map-pin { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .map-province {
+    stroke-dasharray: 1600; stroke-dashoffset: 1600;
+    transition: stroke-dashoffset 2s ease;
+  }
+  .map-wrap.is-visible .map-province { stroke-dashoffset: 0; }
+  .map-province:nth-of-type(1) { transition-delay: 0s; }
+  .map-province:nth-of-type(2) { transition-delay: 0.13s; }
+  .map-province:nth-of-type(3) { transition-delay: 0.26s; }
+  .map-province:nth-of-type(4) { transition-delay: 0.39s; }
+  .map-province:nth-of-type(5) { transition-delay: 0.52s; }
+  .map-province:nth-of-type(6) { transition-delay: 0.65s; }
+  .map-province:nth-of-type(7) { transition-delay: 0.78s; }
+  .map-province:nth-of-type(8) { transition-delay: 0.91s; }
+  .map-pin-photo {
+    width: 46px; height: 46px; border-radius: 50%; overflow: hidden;
+    border: 2px solid var(--accent); background: var(--card-bg); box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .map-pin.is-active .map-pin-photo {
+    transform: scale(1.18);
+    border-color: var(--berry);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+  }
+  .map-pin.is-active .map-pin-label {
+    background: var(--accent); color: var(--bg); border-color: var(--accent);
+  }
+  .map-pin-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .map-pin-num {
+    position: absolute; top: -5px; right: -5px; width: 17px; height: 17px; border-radius: 50%;
+    background: var(--accent); color: var(--bg); font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    transition: transform 0.25s ease, background 0.25s ease;
+  }
+  .map-pin.is-active .map-pin-num { transform: scale(1.15); background: var(--berry); }
+  .map-pin-label { font-size: 11px; color: var(--fg); background: var(--bg); padding: 1px 7px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--border); transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
+  .map-caption { text-align: center; font-size: 12px; color: var(--fg-faint); margin-top: 12px; }
+
+  .farm-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 28px; max-width: 980px; margin: 48px auto 0; }
+  .farm-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px; align-items: flex-end; text-align: right; min-width: 0; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  .farm-card.is-active { transform: translateY(-5px); border-color: var(--accent); box-shadow: 0 10px 26px rgba(0,0,0,0.12); }
+  .farm-card.is-active .farm-card-photo { border-color: var(--berry); }
+  .farm-card-head { display: flex; align-items: center; gap: 12px; flex-direction: row-reverse; width: 100%; }
+  .farm-card-photo { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; border: 2px solid var(--sage); flex-shrink: 0; transition: border-color 0.25s ease; }
+  .farm-card-photo img { width: 100%; height: 100%; object-fit: cover; }
+  .farm-card-num { font-size: 12px; color: var(--accent); font-weight: 700; }
+  .farm-card h3 { font-size: 18px; }
+  .farm-card .farm-en { font-size: 12px; color: var(--fg-faint); letter-spacing: 0.03em; }
+  .farm-card .farm-village { font-size: 13px; color: var(--sage); font-weight: 600; }
+  .farm-card p.farm-bio { font-size: 14px; color: var(--fg-muted); font-weight: 300; }
+  @media (max-width: 760px) { .farm-cards { grid-template-columns: 1fr; } }
+
+  /* GALLERY */
+  .gallery { text-align: center; }
+  .gallery h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 40px; }
+  .gallery-quote { font-family: "Frank Ruhl Libre", serif; font-style: italic; font-size: clamp(22px, 3.2vw, 28px); color: var(--accent); max-width: 560px; margin: 0 auto 40px; line-height: 1.6; }
+  .gallery-grid {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 150px; gap: 14px; max-width: 980px; margin: 0 auto;
+  }
+  .g-tile {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 10px;
+    grid-column: span 2; grid-row: span 2;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .g-tile:hover { transform: translateY(-4px) scale(1.015); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
+  .g-big { grid-column: span 3; grid-row: span 2; }
+  @media (max-width: 680px) {
+    .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 160px; }
+    .g-big { grid-column: span 2; grid-row: span 2; }
+    .g-tile { grid-column: span 1; }
+  }
+
+  /* PROCESS */
+  .process .container { max-width: 680px; }
+  .process h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 20px; }
+  .process .desc { font-size: 17px; color: var(--fg-muted); font-weight: 300; line-height: 1.7; margin-bottom: 16px; }
+  .process-list { margin: 10px 0 0; }
+  .process-title { font-size: 15px; font-weight: 600; color: var(--fg); margin-bottom: 14px; }
+  .process-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 16px; }
+  .process-icon { flex: 0 0 auto; width: 42px; height: 42px; object-fit: contain; }
+  .process-item-text { flex: 1 1 auto; min-width: 0; }
+  .process-item h3 { font-family: "Frank Ruhl Libre", serif; font-size: 17px; font-weight: 500; margin-bottom: 4px; }
+  .process-item p { font-size: 14.5px; color: var(--fg-muted); font-weight: 300; line-height: 1.7; }
+
+  /* PRODUCT */
+  .product .container { display: flex; gap: 56px; align-items: center; flex-wrap: wrap; justify-content: center; }
+  .product-photo { flex: 1 1 300px; max-width: 360px; aspect-ratio: 3/4; background: linear-gradient(160deg, var(--bg-alt), var(--border)); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--fg-faint); font-size: 14px; text-align: center; padding: 24px; min-width: 0; overflow: hidden; }
+  .product-photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+  .product-info { flex: 1 1 300px; text-align: right; min-width: 0; }
+  .product-info h2 { font-size: clamp(24px, 3.5vw, 32px); margin: 14px 0 28px; }
+
+  /* FOOTER */
+  footer { text-align: center; padding-block: 48px 56px; border-top: 1px solid var(--border); }
+  footer .sig { font-family: "Frank Ruhl Libre", serif; font-size: 17px; margin-bottom: 10px; }
+  footer .sub { font-size: 13px; color: var(--fg-faint); }
+  footer .copy { font-size: 12px; color: var(--fg-faint); margin-top: 20px; }
+</style>
+</head>
+<body>
+<div style="position: relative;">
+  <div class="page-bg" aria-hidden="true"></div>
+
+  <header class="hero">
+    <div class="container hero-inner">
+      <span class="badge">מהדורה מוגבלת</span>
+      <img class="hero-logo" src="assets/hero-wordmark.png" alt="ליבי במזרח">
+      <p class="hero-tagline">קפה מדרום מזרח אסיה שמחבר בין געגוע לארץ רחוקה למזרח של כאן ועכשיו.</p>
+      <a href="#product" class="btn-cta">להזמנה</a>
+      <p class="hero-note">ההזמנה מתבצעת דרך טופס מקוון</p>
+    </div>
+  </header>
+
+  <section class="about">
+    <div class="container">
+      <p class="eyebrow">בין קפה למקום - מעט על המיזם</p>
+      <h2><img class="hw-heading" src="assets/hw-naim-meod.png" alt="נעים מאוד,"></h2>
+      <div class="about-body">
+        <p>כיף שלקחתם חלק בחוויה הזו, שנולדה מתוך המסע הבלתי נגמר שלי אחר המזרח, הקפה, גידולו ואנשיו. הפרויקט הזה, שמתמקד בתאילנד, בא להנגיש קפה ייחודי ולחבר בין עולמות — בין החקלאים לבין צורכי הקפה, בין הטבע לבית, בין געגוע לאיזו ארץ רחוקה לחיי היום־יום.</p>
+        <p>עבורי, קפה טומן בתוכו מקום, אדמה, תרבות ושייכות, אם כי מעל הכל, הוא תוצר של הון אנושי. במהלך המסע הגעתי לחוות והכרתי את האנשים שמאחורי הפרי המופלא הזה, לכן היה לי חשוב לאפשר לכם להכיר מקרוב את החקלאים ולעודד מיזם שתומך בהם באופן ישיר. החיבור הזה בא לידי ביטוי דרך שקיות הפילטר, שיטת חליטה נגישה שמזוהה כל כך עם בתי הקלייה של דרום־מזרח אסיה.</p>
+        <p>הלוואי שתיהנו, לחיי רגעים יפים.</p>
+      </div>
+      <p class="signature"><img class="hw-sig" src="assets/hw-ofek-sig.png" alt="אופק"></p>
+    </div>
+  </section>
+
+  <section class="values">
+    <div class="container">
+      <p class="eyebrow">מה שעומד מאחורי</p>
+      <h2>חשיבות וערך</h2>
+      <div class="values-grid">
+        <div class="value-card">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="12" r="2.5"/><line x1="8.5" y1="12" x2="15.5" y2="12"/></svg>
+          <h3>הון אנושי</h3>
+          <p>ההכרה שאף קפה, מדהים ככל שיהיה, לא יהיה המשובח שהוא ללא העשייה החקלאית האנושית.</p>
+        </div>
+        <div class="value-card">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round"><ellipse cx="12" cy="12" rx="7" ry="9"/><path d="M12 3 C 9 7, 9 17, 12 21"/></svg>
+          <h3>ארטיזנליות</h3>
+          <p>קלייה ביתית, ממוקדת ופדנטית — כדי לשמור על האופי המדויק של כל זן וזן.</p>
+        </div>
+        <div class="value-card">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="var(--sage)" stroke-width="1.5" stroke-linecap="round"><path d="M12 21c-5-3-8-7-8-11a8 8 0 0 1 16 0c0 4-3 8-8 11z"/><path d="M12 21V9"/></svg>
+          <h3>חומר גלם</h3>
+          <p>חומרים טבעיים וברי מיחזור. לשתות עם אחריות — גם לאדם, וגם לכדור.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="origins">
+    <div class="container">
+      <p class="eyebrow">מהדורה זו</p>
+      <h2>שלוש החוות, צפון תאילנד</h2>
+      <p class="origins-intro">הקפה שלנו תמיד מגיע משלוש חוות שונות, רוב הזמן ממדינות דרום־מזרח אסיה — כל מהדורה היא שילוב אחר. במהדורה הנוכחית, שלוש החוות נמצאות בצפון תאילנד.</p>
+
+      <div class="map-wrap">
+        <svg class="map-svg" viewBox="0 0 380 328">
+          <path d="M 70.2,67.9 L 72.6,67.5 L 82.4,73.5 L 83.0,77.6 L 84.7,78.8 L 91.4,76.3 L 104.0,76.5 L 107.7,74.7 L 108.1,78.9 L 114.6,84.5 L 117.2,94.0 L 120.1,97.2 L 118.6,107.2 L 120.4,117.1 L 118.3,125.3 L 124.6,135.7 L 120.9,141.6 L 114.2,143.5 L 108.2,142.2 L 105.7,145.2 L 94.2,142.4 L 85.7,131.6 L 81.9,129.4 L 77.2,130.8 L 76.1,134.9 L 73.4,137.2 L 74.7,141.3 L 72.4,146.2 L 73.6,153.9 L 70.0,163.1 L 71.5,168.5 L 73.5,169.2 L 71.6,182.6 L 73.0,192.4 L 82.0,201.3 L 78.4,202.4 L 71.6,211.7 L 73.4,215.8 L 70.8,223.5 L 74.2,237.2 L 71.2,240.5 L 70.0,245.4 L 71.8,250.2 L 85.0,263.1 L 82.3,269.3 L 84.3,274.3 L 90.9,277.7 L 85.3,279.0 L 80.9,282.8 L 73.4,282.9 L 53.2,291.9 L 39.9,279.3 L 38.1,273.2 L 31.0,264.1 L 33.2,263.8 L 31.9,259.0 L 38.5,250.1 L 35.2,241.6 L 32.8,240.7 L 31.8,232.2 L 25.5,222.5 L 27.9,219.4 L 27.4,216.0 L 21.3,213.3 L 16.9,220.1 L 12.9,217.4 L 9.7,213.3 L 8.8,206.2 L 0.0,191.3 L 3.6,192.2 L 7.3,197.5 L 15.1,197.3 L 25.5,191.1 L 37.7,189.3 L 39.0,184.0 L 35.6,160.9 L 29.3,153.4 L 33.6,149.5 L 36.0,142.2 L 43.9,134.6 L 44.1,124.9 L 39.5,119.0 L 43.5,115.5 L 39.7,105.8 L 46.9,97.5 L 47.5,88.6 L 62.8,81.4 L 62.4,72.8 L 64.4,64.8 L 66.4,64.4 L 70.2,67.9 Z" fill="#ddd6c3" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M 252.9,6.2 L 256.7,7.3 L 262.7,12.8 L 263.0,18.3 L 267.8,20.8 L 269.2,15.4 L 273.2,13.3 L 276.2,7.3 L 282.5,4.6 L 286.1,5.6 L 297.3,25.7 L 303.8,29.8 L 305.4,28.0 L 305.1,38.2 L 299.5,57.0 L 294.4,61.3 L 289.9,68.8 L 290.5,72.8 L 286.2,77.6 L 270.6,84.3 L 266.4,97.9 L 261.5,100.3 L 261.0,102.5 L 254.8,102.2 L 247.5,107.1 L 244.8,105.7 L 245.8,99.2 L 244.5,97.2 L 228.9,99.9 L 223.3,102.5 L 219.0,95.3 L 216.3,95.1 L 212.3,103.2 L 213.2,115.8 L 209.5,129.7 L 211.4,130.7 L 211.3,133.4 L 208.6,138.6 L 205.1,139.1 L 199.4,145.3 L 195.8,146.1 L 194.3,140.3 L 189.1,134.2 L 187.3,127.9 L 190.3,118.8 L 187.6,99.2 L 185.7,95.5 L 188.5,91.1 L 182.6,81.2 L 188.0,75.1 L 190.7,74.4 L 194.2,65.3 L 197.5,63.7 L 194.5,56.1 L 197.7,49.2 L 200.5,47.5 L 205.5,47.7 L 210.5,53.5 L 214.0,44.2 L 205.9,38.7 L 205.8,36.8 L 211.6,32.4 L 206.2,29.5 L 207.9,25.1 L 204.1,20.2 L 202.2,12.4 L 197.8,7.0 L 199.7,6.3 L 205.7,10.1 L 219.9,14.0 L 232.9,11.2 L 237.7,2.8 L 241.5,1.0 L 247.7,0.1 L 252.9,6.2 Z" fill="#b9cbb0" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M 210.5,53.5 L 205.5,47.7 L 200.5,47.5 L 197.7,49.2 L 194.5,56.1 L 197.5,63.7 L 194.2,65.3 L 190.7,74.4 L 188.0,75.1 L 182.6,81.2 L 188.5,91.1 L 185.7,95.5 L 187.6,99.2 L 190.3,118.8 L 187.3,127.9 L 189.1,134.2 L 194.3,140.3 L 195.8,146.1 L 193.1,148.4 L 192.8,156.3 L 188.5,160.3 L 190.8,161.0 L 192.5,168.2 L 188.5,183.4 L 191.2,185.0 L 191.0,187.6 L 188.4,192.9 L 185.8,192.5 L 178.2,186.7 L 179.4,182.8 L 175.1,175.9 L 171.3,175.9 L 162.2,180.8 L 158.6,179.5 L 150.6,193.5 L 136.1,202.2 L 128.9,204.3 L 129.8,206.4 L 128.1,209.9 L 129.6,212.9 L 127.1,216.5 L 137.8,223.0 L 140.0,232.5 L 138.8,246.9 L 140.0,250.1 L 143.8,250.5 L 149.0,264.5 L 147.8,272.6 L 142.2,275.7 L 133.8,271.5 L 124.7,274.1 L 123.9,277.7 L 120.2,281.4 L 121.7,287.9 L 120.2,290.2 L 115.1,291.8 L 113.2,296.0 L 113.1,301.3 L 116.1,305.2 L 114.6,311.2 L 116.6,313.2 L 116.3,318.4 L 101.3,322.6 L 94.1,317.2 L 94.4,313.4 L 92.0,307.9 L 94.1,305.1 L 92.0,303.1 L 92.8,295.1 L 91.0,290.3 L 86.8,289.3 L 86.9,282.4 L 90.9,277.7 L 84.3,274.3 L 82.3,269.3 L 85.0,263.1 L 71.8,250.2 L 70.0,245.4 L 71.2,240.5 L 74.2,237.2 L 70.8,223.5 L 73.4,215.8 L 71.6,211.7 L 78.4,202.4 L 82.0,201.3 L 73.0,192.4 L 71.6,182.6 L 73.5,169.2 L 71.5,168.5 L 70.0,163.1 L 73.6,153.9 L 72.4,146.2 L 74.7,141.3 L 73.4,137.2 L 76.1,134.9 L 77.2,130.8 L 81.5,129.3 L 85.7,131.6 L 95.2,142.8 L 102.2,143.3 L 105.7,145.2 L 108.2,142.2 L 114.2,143.5 L 122.9,140.4 L 124.2,133.4 L 118.3,125.3 L 120.4,117.1 L 118.6,107.2 L 120.2,97.6 L 117.2,94.0 L 114.6,84.5 L 108.1,78.9 L 107.7,74.7 L 112.9,77.7 L 121.6,71.5 L 133.6,68.8 L 139.2,64.5 L 146.5,70.7 L 155.1,66.4 L 158.4,60.5 L 157.5,54.3 L 159.2,40.8 L 164.6,34.7 L 174.6,32.6 L 185.9,38.6 L 199.8,34.7 L 206.2,29.5 L 211.7,32.8 L 205.8,36.8 L 206.1,39.2 L 213.9,43.5 L 213.7,47.5 L 210.5,53.5 Z" fill="#e6d7ba" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M 223.3,102.5 L 225.4,122.8 L 232.3,139.3 L 236.2,140.8 L 238.4,146.0 L 247.2,147.7 L 249.8,152.0 L 259.0,158.2 L 260.5,163.8 L 264.8,165.0 L 265.7,168.5 L 263.5,173.2 L 265.0,186.8 L 264.2,189.8 L 259.5,191.0 L 258.2,197.4 L 253.5,206.1 L 250.0,208.4 L 244.6,217.8 L 240.5,219.2 L 235.4,224.8 L 226.8,239.8 L 219.5,244.6 L 214.6,243.9 L 213.7,247.0 L 193.4,269.3 L 187.5,270.5 L 187.8,274.0 L 191.9,279.5 L 200.2,277.0 L 202.9,274.3 L 203.4,275.9 L 201.1,287.0 L 197.9,288.0 L 199.5,294.7 L 197.2,301.2 L 199.7,304.5 L 198.9,308.3 L 202.9,311.3 L 203.5,314.8 L 199.9,324.8 L 195.0,327.3 L 190.9,322.3 L 187.9,321.6 L 184.2,315.2 L 182.7,307.8 L 178.5,308.0 L 173.8,314.1 L 163.8,310.4 L 158.9,306.2 L 160.8,296.4 L 158.8,286.3 L 162.7,285.3 L 165.5,274.5 L 169.3,269.9 L 168.0,266.4 L 173.3,265.9 L 172.9,262.9 L 174.8,261.8 L 166.5,251.6 L 163.1,233.3 L 159.1,222.5 L 162.6,219.9 L 167.3,219.6 L 180.2,198.9 L 187.3,196.4 L 191.3,186.4 L 188.5,183.4 L 192.5,169.7 L 190.8,161.0 L 188.6,159.9 L 193.1,155.7 L 193.6,147.5 L 199.4,145.3 L 205.1,139.1 L 208.6,138.6 L 211.3,133.4 L 211.4,130.7 L 209.5,129.7 L 213.2,115.8 L 212.1,105.3 L 214.0,98.3 L 217.9,94.6 L 223.3,102.5 Z" fill="#c9cdb8" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M 187.7,193.4 L 186.5,197.1 L 180.2,198.9 L 167.3,219.6 L 162.6,219.9 L 159.1,222.5 L 163.1,233.3 L 166.5,251.6 L 168.4,255.7 L 174.7,261.2 L 172.9,262.9 L 173.6,265.7 L 168.0,266.4 L 169.3,269.9 L 165.5,274.5 L 162.3,285.8 L 158.8,286.3 L 154.3,283.1 L 149.5,283.3 L 144.6,294.2 L 135.9,299.1 L 131.0,298.9 L 128.9,282.1 L 132.5,279.9 L 133.3,277.5 L 129.9,271.6 L 133.8,271.5 L 143.0,275.5 L 147.7,272.9 L 149.1,264.9 L 143.8,250.5 L 139.3,248.9 L 140.0,232.5 L 137.6,222.3 L 127.1,216.5 L 129.6,212.9 L 128.1,209.9 L 129.8,206.4 L 128.9,204.3 L 136.1,202.2 L 150.6,193.5 L 158.6,179.5 L 162.2,180.8 L 171.3,175.9 L 175.1,175.9 L 179.4,182.8 L 178.4,187.0 L 187.7,193.4 Z" fill="#dccba9" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M 337.9,84.1 L 349.0,84.3 L 360.7,88.9 L 368.7,86.4 L 372.8,89.4 L 372.9,96.0 L 367.2,100.2 L 365.3,107.9 L 365.9,110.9 L 369.0,113.0 L 371.3,133.0 L 379.2,140.9 L 380.0,143.9 L 375.9,147.8 L 370.3,158.6 L 370.7,166.6 L 368.5,173.2 L 371.7,178.9 L 364.2,186.4 L 363.6,190.7 L 355.9,195.9 L 351.7,203.7 L 355.9,209.4 L 341.1,221.7 L 340.2,226.4 L 337.4,229.0 L 338.6,231.2 L 333.8,238.2 L 325.9,244.3 L 308.3,241.8 L 302.5,245.1 L 294.4,245.8 L 292.0,233.7 L 296.9,230.4 L 301.3,219.1 L 300.7,212.7 L 304.6,205.9 L 304.9,201.6 L 304.2,199.1 L 299.9,197.1 L 292.4,197.1 L 290.1,188.3 L 292.0,183.0 L 289.4,182.0 L 288.3,179.0 L 291.2,172.3 L 289.0,171.2 L 286.5,165.7 L 293.3,152.4 L 301.0,149.0 L 300.5,146.9 L 297.2,145.9 L 298.9,140.8 L 307.8,143.1 L 306.0,139.8 L 307.0,136.8 L 313.7,132.3 L 310.1,120.7 L 311.0,112.6 L 307.8,110.7 L 303.9,110.9 L 302.2,106.1 L 309.6,97.8 L 308.1,94.6 L 311.2,91.3 L 321.5,94.2 L 325.2,97.2 L 337.9,84.1 Z" fill="#cfd8c4" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M 305.7,96.0 L 308.1,94.6 L 309.8,97.5 L 302.4,105.7 L 302.3,108.2 L 304.4,111.3 L 307.8,110.7 L 311.0,112.6 L 310.1,120.7 L 313.7,132.3 L 307.0,136.8 L 306.0,139.8 L 307.8,143.1 L 298.9,140.8 L 297.2,145.9 L 300.5,146.9 L 301.0,149.0 L 293.3,152.4 L 286.9,164.6 L 260.5,163.8 L 259.0,158.2 L 249.8,152.0 L 247.6,148.0 L 238.2,145.9 L 236.2,140.8 L 232.3,139.3 L 225.4,122.8 L 223.3,102.5 L 228.9,99.9 L 244.5,97.2 L 245.8,99.2 L 244.8,105.7 L 246.8,107.0 L 254.8,102.2 L 261.0,102.5 L 261.5,100.3 L 266.4,97.9 L 270.8,84.1 L 285.5,78.3 L 290.5,72.8 L 297.4,91.7 L 305.7,96.0 Z" fill="#e2cca8" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <path d="M 273.7,164.3 L 286.9,164.6 L 289.0,171.2 L 291.2,172.3 L 288.3,179.0 L 289.4,182.0 L 292.0,183.0 L 290.1,188.3 L 292.4,197.1 L 299.6,197.0 L 304.9,200.9 L 304.6,205.9 L 300.7,212.7 L 301.5,218.5 L 296.9,230.4 L 292.0,233.7 L 293.6,245.3 L 288.6,248.6 L 286.5,256.4 L 285.4,257.5 L 280.8,251.1 L 276.7,251.7 L 265.6,261.4 L 253.3,264.1 L 248.9,268.9 L 245.1,266.7 L 235.0,267.6 L 228.0,275.0 L 220.9,267.4 L 215.0,265.4 L 210.9,266.2 L 200.2,277.0 L 191.3,279.1 L 187.8,274.0 L 187.5,270.5 L 193.4,269.3 L 213.7,247.0 L 214.6,243.9 L 219.5,244.6 L 226.8,239.8 L 235.4,224.8 L 240.5,219.2 L 244.6,217.8 L 250.0,208.4 L 253.5,206.1 L 258.2,197.4 L 259.5,191.0 L 264.2,189.8 L 264.8,165.0 L 268.8,163.0 L 273.7,164.3 Z" fill="#bcccc0" class="map-province" stroke="var(--accent)" stroke-width="1.3" stroke-linejoin="round"/>
+          <g font-family="Assistant, sans-serif" font-size="11" fill="var(--fg-muted)" text-anchor="middle" style="paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round;">
+            <text x="48" y="95">Mae Hong Son</text>
+            <text x="240.4" y="60.7">Chiang Rai</text>
+            <text x="80" y="235">Chiang Mai</text>
+            <text x="207.8" y="211.4">Lampang</text>
+            <text x="198" y="295">Lamphun</text>
+            <text x="352" y="205">Nan</text>
+            <text x="270.9" y="122.9">Phayao</text>
+            <text x="259.4" y="227.3">Phrae</text>
+          </g>
+        </svg>
+
+        <div class="map-pin" data-farm="yosniyom" style="left:28.9%; top:42.7%; transition-delay: 2.5s;">
+          <div class="map-pin-photo"><img src="assets/farmer-natchagrid.png" alt="נאט'גריד"></div>
+          <span class="map-pin-num">3</span>
+          <span class="map-pin-label">Mae Daet Noi</span>
+        </div>
+        <div class="map-pin" data-farm="phupha" style="left:40.8%; top:70.1%; transition-delay: 2.1s;">
+          <div class="map-pin-photo"><img src="assets/farmer-anne.png" alt="אן"></div>
+          <span class="map-pin-num">2</span>
+          <span class="map-pin-label">Doi Saket</span>
+        </div>
+        <div class="map-pin" data-farm="dehmong" style="left:86.8%; top:45.7%; transition-delay: 1.7s;">
+          <div class="map-pin-photo"><img src="assets/farmer-witchai.png" alt="וויצ'אי"></div>
+          <span class="map-pin-num">1</span>
+          <span class="map-pin-label">Ban Maneepruek</span>
+        </div>
+      </div>
+      <p class="map-caption">צפון תאילנד · מפת מחוזות, להמחשה</p>
+
+      <div class="farm-cards">
+        <div class="farm-card" data-farm="dehmong">
+          <div class="farm-card-head">
+            <div class="farm-card-photo"><img src="assets/farmer-witchai.png" alt="וויצ'אי"></div>
+            <span class="farm-card-num">1</span>
+          </div>
+          <h3>DeHmong Coffee Farm</h3>
+          <span class="farm-village">כפר באן מאני־פארוק, נאן · 1,350–1,500 מ'</span>
+          <p class="farm-bio">מנוהלת בידי וויצ'אי, מקהילת ההמונג. קפה יערני אורגני ומודל חקלאי קהילתי, זכתה פעמיים במקום הראשון בקאפ אוף אקסלס תאילנד.</p>
+        </div>
+        <div class="farm-card" data-farm="phupha">
+          <div class="farm-card-head">
+            <div class="farm-card-photo"><img src="assets/farmer-anne.png" alt="אן"></div>
+            <span class="farm-card-num">2</span>
+          </div>
+          <h3>Phupha Coffee Estate</h3>
+          <span class="farm-village">כפר דוי־סאקט, צ'יאנג מאי · 1,300–1,430 מ'</span>
+          <p class="farm-bio">מנוהלת בידי אן, דור שני למשפחת חקלאים בת 40 שנה. קטיף קפדני ועיבוד מבוקר, זכתה בפרסי Thailand Specialty Coffee Awards ו־Cup of Excellence.</p>
+        </div>
+        <div class="farm-card" data-farm="yosniyom">
+          <div class="farm-card-head">
+            <div class="farm-card-photo"><img src="assets/farmer-natchagrid.png" alt="נאט'גריד יוס"></div>
+            <span class="farm-card-num">3</span>
+          </div>
+          <h3>Yosniyom Coffee Farm</h3>
+          <span class="farm-village">כפר מאה־דאט־נוי · 1,250–1,300 מ'</span>
+          <p class="farm-bio">מנוהלת בידי נאט'גריד יוס, מהקהילה הילידית קארן. מתמחה בשיטות עיבוד אנאירוביות ותסיסות ייחודיות — ג'אווה, גיישה ועוד — לצד תמיכה בבית הספר המקומי ובשיקום היערות.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="container">
+      <h2>למה דווקא פילטר?</h2>
+      <p class="desc">כי הוא נגיש, נוח ופשוט מאוד לחליטה. לא דורש ציוד מורכב מעבר לכוס ומים חמים (95 מעלות זו ההמלצה החמה). אפשר להכין אותו בכל מקום, ובכל מצב. וזה עונג.</p>
+      <p class="desc">מהדורה ייחודית זו כוללת שלושה סוגים של קפה משלוש חוות שונות בצפון תאילנד בעיבודים שונים.</p>
+      <div class="process-list">
+        <p class="process-title">קצת על העיבודים:</p>
+        <div class="process-item">
+          <img class="process-icon" src="assets/icon-house-clean.png" alt="">
+          <div class="process-item-text">
+            <h3>עיבוד מוסטו גיישה (Mosto Geisha)</h3>
+            <p>המוסטו הוא הנוזל שנותר במכל התסיסה שבו עובדה גיישה תאית. לאחר שימור מוקפד ובדיקת רמת החומציות (pH) וריכוז הסוכר, הוסף הנוזל למכל תסיסה חדש ובו דובדבני קפה שלמים מזן מאני-פארוק המקומי, בשיטת נטורל. השימוש בנוזל מהתהליך הקודם נועד להעמיק את המתיקות, להעשיר את מנעד הטעמים הפירותיים ולשלב ביניהם פרחוניות עדינה.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <img class="process-icon" src="assets/icon-mush-clean.png" alt="">
+          <div class="process-item-text">
+            <h3>עיבוד קומבוצ'ה נטורל (Kombucha Natural)</h3>
+            <p>לתוך מכל התסיסה, שבו נמצאים דובדבני הקפה השלמים לאחר שטיפה, מוסיפים תרבית קומבוצ'ה טבעית המכונה SCOBY, המורכבת משילוב של שמרים וחיידקים. התרבית, שמקורה במסורת עתיקה של התססת תה, משתתפת בתהליך התסיסה ותורמת להתפתחות פרופיל ארומטי ייחודי, עם מתיקות נעימה ונגיעות של פירות טרופיים.</p>
+          </div>
+        </div>
+        <div class="process-item">
+          <img class="process-icon" src="assets/icon-cherry-clean.png" alt="">
+          <div class="process-item-text">
+            <h3>עיבוד אנאירובי נטורל (Anaerobic Natural)</h3>
+            <p>דובדבני הקפה עוברים תסיסה מבוקרת במכלים אטומים, ללא חשיפה לחמצן, תוך מעקב אחר הטמפרטורה ורמת החומציות (pH). לאחר התסיסה, הפירות מיובשים בשלמותם, עם הקליפה והציפה (Pulp). התהליך עשוי לתרום להתפתחות פרופיל פירותי, מתיקות המזכירה פירות בשלים ומורכבות ארומטית.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="product" id="product">
+    <div class="container">
+      <div class="product-photo"><img src="assets/product-photo-1.jpg" alt="קופסת ליבי במזרח עם שלוש שקיות הפילטר וציורי מקור"></div>
+      <div class="product-info">
+        <span class="badge">מהדורה מוגבלת</span>
+        <h2>ליבי במזרח — מארז פילטר קפה תאילנדי</h2>
+        <a href="https://tally.so/r/Ge9B6O" class="btn-cta btn-cta-lg" target="_blank" rel="noopener">להזמנה</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery">
+    <div class="container">
+      <p class="gallery-quote">״הָאָדָם אֵינוֹ אֶלָּא תַּבְנִית נוֹף מוֹלַדְתּוֹ״</p>
+      <div class="gallery-grid">
+        <img src="assets/farm-photo-1.jpg" alt="פולי קפה מתייבשים, עם תווית לוט" class="g-tile g-big" style="object-position: 55% 78%;">
+        <img src="assets/farm-photo-5.jpg" alt="נוף הררי מעורפל בדרך לחוות" class="g-tile g-big" style="object-position: 65% 30%;">
+        <img src="assets/farm-photo-2.jpg" alt="פרי קפה בשל על הענף" class="g-tile">
+        <img src="assets/farm-photo-4.jpg" alt="שקיעה ליד מקדש בצ'יאנג מאי" class="g-tile">
+        <img src="assets/farm-photo-3.jpg" alt="ייבוש הקפה על מדרגות ההרים" class="g-tile">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="sub"><a href="https://www.instagram.com/libi.ba.mizrach" target="_blank" rel="noopener">אינסטגרם</a> &nbsp;·&nbsp; <a href="mailto:libiyed@gmail.com">libiyed@gmail.com</a></p>
+    <p class="copy">© ליבי במזרח</p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  var pins = document.querySelectorAll('.map-pin[data-farm]');
+  var cards = document.querySelectorAll('.farm-card[data-farm]');
+
+  function setActive(id, on) {
+    pins.forEach(function (p) {
+      if (p.getAttribute('data-farm') === id) p.classList.toggle('is-active', on);
+    });
+    cards.forEach(function (c) {
+      if (c.getAttribute('data-farm') === id) c.classList.toggle('is-active', on);
+    });
+  }
+
+  function wire(el) {
+    var id = el.getAttribute('data-farm');
+    el.addEventListener('mouseenter', function () { setActive(id, true); });
+    el.addEventListener('mouseleave', function () { setActive(id, false); });
+    el.addEventListener('focus', function () { setActive(id, true); });
+    el.addEventListener('blur', function () { setActive(id, false); });
+  }
+
+  pins.forEach(wire);
+  cards.forEach(wire);
+
+  var mapWrap = document.querySelector('.map-wrap');
+  if (mapWrap && 'IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        mapWrap.classList.toggle('is-visible', entry.isIntersecting);
+      });
+    }, { threshold: 0.35 });
+    observer.observe(mapWrap);
+  } else if (mapWrap) {
+    mapWrap.classList.add('is-visible');
+  }
+})();
+</script>
+
+</body></html>
